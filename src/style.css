@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Critical CSS untuk performa */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        /* UX yang baik */
+    }
+
+    body {
+        /* Mencegah layout shift pada scrollbar */
+        scrollbar-gutter: stable;
+    }
+}

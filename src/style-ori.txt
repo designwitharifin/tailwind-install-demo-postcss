@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Hurricane&family=Inter:wght@400;500;600;700&display=swap');
+
+@theme {
+    /* --- 1. Colors (Primary Scale) --- */
+    --color-primary-50: #f2f2ff;
+    --color-primary-100: #e9e7ff;
+    --color-primary-200: #d5d2ff;
+    --color-primary-300: #b6aeff;
+    --color-primary-400: #9280ff;
+    --color-primary-500: #704dff;
+    --color-primary-600: #551cff;
+    --color-primary-700: #5016eb;
+    --color-primary-800: #4312c5;
+    --color-primary-900: #3811a1;
+    --color-primary-950: #1f076e;
+
+    /* --- 2. Brand & Semantic Colors --- */
+    --color-brand-primary: var(--color-primary-600);
+    --color-brand-hover: var(--color-primary-800);
+    --color-white: #ffffff;
+
+    --color-input-light: #f0f0f0;
+    --color-input-placeholder: #f9f9f9;
+
+    --color-border-light: #e8e8e8;
+    --color-border-light-bold: #bbbbbb;
+    --color-border-dark: #333333;
+
+    --color-bg-dark: #171717;
+
+    --color-heading-1: #141414;
+    --color-heading-2: #444444;
+    --color-text-placeholder: #707070;
+
+    /* --- 3. Gradients --- */
+    --background-image-primary-linear: linear-gradient(90deg, #855dff 0%, #551cff 100%);
+
+    /* --- 4. Typography (Fonts) --- */
+    --font-sans: "Inter", ui-sans-serif, system-ui;
+    --font-brand: "Hurricane", cursive;
+
+    /* --- 5. Text Styles (Mapping dari JSON Figma) --- */
+    /* Body Styles */
+    --text-body-xs: 13px;
+    --text-body-sm: 14px;
+    --text-body-md: 15px;
+    --text-body-lg: 16px;
+
+    /* Heading Styles */
+    --text-heading-sm: 18px;
+    --text-heading-md: 20px;
+    --text-heading-lg: 24px;
+
+    /* Display Styles */
+    --text-display-sm: 40px;
+    --text-display-md: 52px;
+    --text-display-lg: 66px;
+
+    /* --- 6. Container & Grid --- */
+    --spacing-gutter: 20px;
+}
+
+/* Custom Utilities untuk Line Heights yang spesifik dari JSON */
+@utility text-body-lg-26 {
+    font-size: 16px;
+    line-height: 26px;
+}
+
+@utility text-display-md-tight {
+    font-size: 52px;
+    line-height: 58px;
+    letter-spacing: -1.5px;
+}
+
+
+@layer components {
+
+    button {
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: calc(infinity * 1px);
+        column-gap: 4px;
+
+        padding-block: 9px;
+        padding-inline: 14px;
+
+        /* Gunakan background-color sebagai fallback dan warna dasar hover */
+        background-color: var(--color-brand-hover);
+
+        /* Gunakan background-image (gradient) di atas color */
+        background-image: var(--background-image-primary-linear);
+
+        color: var(--color-white);
+        font-size: var(--text-body-sm);
+        font-weight: var(--font-weight-semibold);
+
+        /* Transisi yang halus */
+        transition-property: all;
+        cursor: pointer;
+
+
+        /* Mencegah flicker dengan menetapkan background-origin */
+        background-origin: border-box;
+
+        &:hover {
+            @media (hover: hover) {
+                /* Alih-alih menghapus image, kita buat gradient-nya transparan */
+                /* Ini memungkinkan transisi warna background-color di bawahnya terlihat mulus */
+                background-image: linear-gradient(transparent, transparent);
+            }
+        }
+    }
+
+
+    @layer components {
+        .filter-bar-container {
+            display: flex;
+            align-items: center;
+            column-gap: --spacing(3);
+            /* Jarak antar tombol filter */
+            overflow-x: auto;
+            /* Memungkinkan scroll horizontal di mobile */
+            padding-block: --spacing(4);
+            scrollbar-width: none;
+            /* Sembunyikan scrollbar di Firefox */
+
+            &::-webkit-scrollbar {
+                display: none;
+                /* Sembunyikan scrollbar di Chrome/Safari */
+            }
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            column-gap: 8px;
+            /* Gap antara icon dan teks */
+            white-space: nowrap;
+            /* Teks tidak akan membungkus ke bawah */
+
+            padding-block: 10px;
+            padding-inline: 20px;
+
+            background-color: var(--color-bg-dark);
+            /* Mengambil dari JSON Anda */
+            color: var(--color-white);
+            border: 1px solid var(--color-border-dark);
+            border-radius: 12px;
+            font-size: var(--text-body-sm);
+            font-weight: var(--font-weight-medium);
+
+            transition: all var(--default-transition-duration);
+            cursor: pointer;
+
+            &:hover {
+                background-color: var(--color-brand-primary);
+                border-color: var(--color-brand-primary);
+            }
+
+            &.active {
+                background-image: var(--background-image-primary-linear);
+                border-color: transparent;
+            }
+        }
+    }
+}
+
+@utility container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 24px;
+    /* Default mobile offset */
+    padding-left: 24px;
+
+    @variant lg {
+        padding-right: 24px;
+        /* Desktop offset dari JSON Anda */
+        padding-left: 24px;
+        max-width: 1440px;
+        /* Batas maksimal lebar desktop */
+    }
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Learning CSS */
+body {
+    background-color: #10172a;
+}
